@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 간호학과 입시 헬퍼 | 전국 간호학과 입결 한눈에 비교</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<style>
+/* ============================================================================
+   DESIGN TOKENS
+   Palette   : 클리니컬 블루 + 민트(헬스케어) + 코랄(따뜻함, 응원의 마음)
+   Type      : Noto Sans KR(한글 본문/제목) + Inter(숫자·데이터 전용 utility face)
+   Signature : 심전도(ECG) 펄스 라인 모티프 + 9등급/5등급 "이중 환산 배지"
+============================================================================ */
+:root{
+  --navy-deep:   #123C5C;
+  --blue-main:   #2C7DA0;
+  --blue-soft:   #DDEEF5;
+  --mint:        #4FB6A0;
+  --mint-soft:   #E1F5F0;
+  --coral:       #E8767E;
+  --coral-soft:  #FBE6E7;
+  --bg:          #F5FAFC;
+  --surface:     #FFFFFF;
+  --text-main:   #16283A;
+  --text-sub:    #5D7688;
+  --text-faint:  #93A7B5;
+  --border:      #DCE9EF;
+  --border-soft: #EBF3F6;
+  --shadow-sm:   0 2px 8px rgba(18,60,92,0.06);
+  --shadow-md:   0 8px 28px rgba(18,60,92,0.12);
+  --shadow-lg:   0 20px 60px rgba(18,60,92,0.22);
+  --radius-sm:   10px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --font-kr:     'Noto Sans KR', sans-serif;
+  --font-data:   'Inter', sans-serif;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+/* 중요 버그 수정: 아래 요소들은 JS로 display 속성을 직접 지정하므로
+   HTML의 hidden 속성이 항상 최우선으로 적용되도록 강제합니다.
+   (그렇지 않으면 .modal-overlay{display:flex} 같은 규칙이 hidden 속성을 덮어써서
+    모달을 닫아도 화면에 계속 표시되는 문제가 발생합니다) */
+[hidden]{ display:none !important; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--text-main);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+select, input{ font-family:inherit; }
+ul{ list-style:none; }
+img{ max-width:100%; display:block; }
+
+::selection{ background:var(--mint-soft); color:var(--navy-deep); }
+
+:focus-visible{
+  outline: 3px solid var(--mint);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================================================
+   정확도 안내 배너
+============================================================================ */
+.accuracy-banner{
+  display:flex; align-items:center; gap:10px;
+  background: var(--navy-deep);
+  color:#EAF4F8;
+  font-size:0.82rem;
+  padding:10px 20px;
+  position:relative;
+  z-index:200;
+}
+.accuracy-banner i.fa-circle-info{ color:var(--mint); flex-shrink:0; }
+.accuracy-banner a{ color:#8FE0CC; text-decoration:underline; font-weight:500; }
+.accuracy-banner span{ flex:1; }
+.accuracy-banner button{
+  color:#B9CEDA; font-size:1rem; padding:4px;
+  flex-shrink:0;
+}
+.accuracy-banner button:hover{ color:#fff; }
+
+/* ============================================================================
+   HEADER
+============================================================================ */
+.site-header{
+  position:sticky; top:0; z-index:100;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.header-inner{
+  max-width:1280px; margin:0 auto;
+  display:flex; align-items:center; gap:24px;
+  padding:14px 24px;
+}
+.logo{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.logo-mark{
+  width:38px; height:38px; border-radius:12px;
+  background: linear-gradient(135deg, var(--blue-main), var(--mint));
+  color:#fff; display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; box-shadow: var(--shadow-sm);
+}
+.logo-text{ display:flex; flex-direction:column; line-height:1.15; }
+.logo-text strong{ font-size:0.98rem; color:var(--navy-deep); font-weight:700; }
+.logo-text em{ font-style:normal; font-size:0.72rem; color:var(--blue-main); font-weight:500; letter-spacing:0.02em; }
+
+.header-search{
+  flex:1; max-width:420px;
+  display:flex; align-items:center; gap:8px;
+  background: var(--bg);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:9px 16px;
+  color:var(--text-faint);
+}
+.header-search input{
+  border:none; background:none; outline:none; flex:1;
+  font-size:0.88rem; color:var(--text-main);
+}
+.header-search input::placeholder{ color:var(--text-faint); }
+
+.header-nav{ display:flex; align-items:center; gap:8px; margin-left:auto; }
+.nav-btn{
+  display:flex; align-items:center; gap:6px;
+  font-size:0.84rem; font-weight:500; color:var(--text-sub);
+  padding:9px 14px; border-radius:999px; white-space:nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-btn:hover{ background:var(--blue-soft); color:var(--blue-main); }
+.favorite-nav{ background:var(--coral-soft); color:var(--coral); }
+.favorite-nav:hover{ background:var(--coral); color:#fff; }
+.badge{
+  background:#fff; color:var(--coral); font-family:var(--font-data);
+  font-size:0.72rem; font-weight:700; padding:1px 7px; border-radius:999px;
+}
+.favorite-nav:hover .badge{ background:var(--coral-soft); }
+
+/* ============================================================================
+   HERO
+============================================================================ */
+.hero{
+  background: linear-gradient(180deg, #EAF6F5 0%, var(--bg) 100%);
+  padding: 56px 24px 40px;
+}
+.hero-inner{
+  max-width:1280px; margin:0 auto;
+  display:grid; grid-template-columns: 1.3fr 1fr; gap:48px; align-items:center;
+}
+.hero-eyebrow{
+  display:inline-block; font-size:0.76rem; font-weight:700; letter-spacing:0.06em;
+  color:var(--mint); text-transform:uppercase; margin-bottom:14px;
+}
+.hero-copy h1{
+  font-size:2.35rem; font-weight:900; color:var(--navy-deep);
+  line-height:1.35; letter-spacing:-0.01em; margin-bottom:18px;
+}
+.hero-copy p{
+  font-size:1rem; color:var(--text-sub); max-width:520px; margin-bottom:24px;
+}
+.hero-pulse{ width:100%; max-width:480px; height:44px; opacity:0.9; }
+.hero-pulse svg{ width:100%; height:100%; }
+.pulse-line{
+  fill:none; stroke:var(--coral); stroke-width:3; stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray: 900; stroke-dashoffset: 900;
+  animation: draw-pulse 2.6s ease-out forwards;
+}
+@keyframes draw-pulse{ to{ stroke-dashoffset:0; } }
+
+.hero-stats{
+  display:grid; grid-template-columns:1fr 1fr; gap:14px;
+}
+.stat-card{
+  background:var(--surface); border:1px solid var(--border-soft);
+  border-radius: var(--radius-md); padding:20px;
+  box-shadow: var(--shadow-sm);
+}
+.stat-card:first-child{ grid-column:1/-1; background:linear-gradient(135deg, var(--navy-deep), var(--blue-main)); color:#fff; border:none; }
+.stat-card .stat-icon{
+  width:34px; height:34px; border-radius:10px;
+  background:var(--blue-soft); color:var(--blue-main);
+  display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-size:0.95rem;
+}
+.stat-card:first-child .stat-icon{ background:rgba(255,255,255,0.18); color:#fff; }
+.stat-value{
+  font-family:var(--font-data); font-size:1.7rem; font-weight:800;
+  letter-spacing:-0.02em;
+}
+.stat-label{ font-size:0.78rem; color:var(--text-sub); margin-top:4px; }
+.stat-card:first-child .stat-label{ color:rgba(255,255,255,0.78); }
+
+/* ============================================================================
+   CONTROLS (검색/필터/정렬)
+============================================================================ */
+.controls{
+  background:var(--surface); border-bottom:1px solid var(--border-soft);
+  position:sticky; top:64px; z-index:60;
+}
+.controls-inner{ max-width:1280px; margin:0 auto; padding:16px 24px; }
+.filter-row{ display:flex; flex-wrap:wrap; gap:24px; align-items:flex-end; }
+.filter-group label{
+  display:block; font-size:0.72rem; font-weight:700; color:var(--text-faint);
+  text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;
+}
+.chip-group{ display:flex; gap:6px; flex-wrap:wrap; }
+.chip{
+  font-size:0.82rem; font-weight:500; color:var(--text-sub);
+  padding:7px 14px; border-radius:999px; border:1px solid var(--border);
+  background:var(--surface); transition: all 0.15s;
+}
+.chip:hover{ border-color:var(--blue-main); color:var(--blue-main); }
+.chip.active{ background:var(--navy-deep); border-color:var(--navy-deep); color:#fff; }
+
+.sort-group{ margin-left:auto; }
+#sortSelect{
+  border:1px solid var(--border); border-radius:10px; padding:8px 12px;
+  font-size:0.84rem; color:var(--text-main); background:var(--surface);
+}
+
+.result-meta{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:14px; padding-top:14px; border-top:1px dashed var(--border-soft);
+}
+#resultCount{ font-size:0.82rem; color:var(--text-sub); font-weight:500; }
+.view-toggle{ display:flex; gap:4px; background:var(--bg); border-radius:10px; padding:3px; }
+.view-btn{ padding:6px 10px; border-radius:8px; color:var(--text-faint); font-size:0.85rem; }
+.view-btn.active{ background:var(--surface); color:var(--blue-main); box-shadow:var(--shadow-sm); }
+
+/* ============================================================================
+   FAVORITES BAR
+============================================================================ */
+.favorites-bar{
+  background:var(--coral-soft); border-bottom:1px solid #F3D0D3;
+}
+.favorites-bar-inner{
+  max-width:1280px; margin:0 auto; padding:10px 24px;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.favorites-label{ font-size:0.82rem; font-weight:700; color:var(--coral); display:flex; align-items:center; gap:6px; }
+.favorites-chips{ display:flex; gap:8px; flex-wrap:wrap; flex:1; }
+.fav-chip{
+  display:flex; align-items:center; gap:6px;
+  background:#fff; border:1px solid #F3D0D3; border-radius:999px;
+  padding:5px 6px 5px 12px; font-size:0.78rem; font-weight:500; color:var(--text-main);
+}
+.fav-chip input{ accent-color:var(--coral); }
+.fav-chip button{ color:var(--text-faint); font-size:0.72rem; padding:4px 6px; }
+.fav-chip button:hover{ color:var(--coral); }
+.compare-btn{
+  background:var(--coral); color:#fff; font-size:0.82rem; font-weight:600;
+  padding:9px 16px; border-radius:999px; display:flex; align-items:center; gap:6px;
+  opacity:0.5; pointer-events:none; transition: opacity 0.15s;
+}
+.compare-btn:not(:disabled){ opacity:1; pointer-events:auto; }
+.compare-btn:not(:disabled):hover{ background:#DD5A63; }
+
+/* ============================================================================
+   MAIN CONTENT / CARD GRID
+============================================================================ */
+.main-content{ max-width:1280px; margin:0 auto; padding:32px 24px 60px; min-height:300px; }
+.card-grid{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:20px;
+}
+
+.uni-card{
+  background:var(--surface); border:1px solid var(--border-soft);
+  border-radius: var(--radius-md); padding:20px;
+  box-shadow: var(--shadow-sm); cursor:pointer;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  position:relative; display:flex; flex-direction:column; gap:14px;
+}
+.uni-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--blue-soft); }
+
+.uni-card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.uni-card-id{
+  width:40px; height:40px; border-radius:12px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:800; font-size:1rem; font-family:var(--font-data);
+}
+.uni-card-name{ font-size:1.05rem; font-weight:700; color:var(--navy-deep); }
+.uni-card-region{ font-size:0.78rem; color:var(--text-sub); margin-top:2px; }
+.uni-card-region i{ margin-right:3px; }
+
+.fav-btn{
+  font-size:1.05rem; color:var(--border); flex-shrink:0; padding:4px;
+  transition: color 0.15s, transform 0.15s;
+}
+.fav-btn:hover{ transform:scale(1.15); }
+.fav-btn.active{ color:var(--coral); }
+
+.verified-badge{
+  display:inline-flex; align-items:center; gap:6px; align-self:flex-start;
+  font-size:0.7rem; font-weight:700; color:#1B7A4D; background:#E3F6EC;
+  border:1px solid #BFEBD4; padding:4px 10px; border-radius:999px;
+}
+.verified-badge.partial{ color:#8A5A00; background:#FFF3DA; border-color:#F3D897; }
+.verified-note, .unverified-note{
+  display:flex; align-items:flex-start; gap:8px; font-size:0.78rem; line-height:1.6;
+  padding:12px 14px; border-radius:10px; margin-bottom:6px;
+}
+.verified-note{ background:#E3F6EC; color:#1B7A4D; border:1px solid #BFEBD4; }
+.verified-note i{ margin-top:2px; }
+.unverified-note{ background:#FFF7E6; color:#8A5A00; border:1px solid #FBE3AE; }
+.unverified-note i{ margin-top:2px; }
+
+.uni-card-tags{ display:flex; flex-wrap:wrap; gap:6px; }
+.tag{
+  font-size:0.7rem; font-weight:600; padding:3px 9px; border-radius:999px;
+  background:var(--blue-soft); color:var(--blue-main);
+}
+.tag.tag-hospital{ background:var(--mint-soft); color:#2C8873; }
+.tag.tag-national{ background:#FFF3DE; color:#B8791A; }
+
+/* --- 이중 환산 배지(9등급/5등급) : 시그니처 요소 --- */
+.grade-badges{ display:flex; flex-direction:column; gap:10px; }
+.grade-row-label{
+  font-size:0.7rem; font-weight:700; color:var(--text-faint);
+  text-transform:uppercase; letter-spacing:0.03em; margin-bottom:6px;
+  display:flex; align-items:center; gap:6px;
+}
+.grade-ecg-badge{
+  display:flex; align-items:center; background:var(--bg);
+  border:1px solid var(--border-soft); border-radius:12px; overflow:hidden;
+}
+.grade-ecg-badge .g9, .grade-ecg-badge .g5{
+  flex:1; padding:9px 10px; text-align:center;
+}
+.grade-ecg-badge .g9{ background:#fff; }
+.grade-ecg-badge .g5{ background:var(--mint-soft); }
+.grade-ecg-badge .g-num{ font-family:var(--font-data); font-size:1.15rem; font-weight:800; color:var(--navy-deep); }
+.grade-ecg-badge .g5 .g-num{ color:#22795F; }
+.grade-ecg-badge .g-cap{ font-size:0.62rem; color:var(--text-faint); font-weight:600; margin-top:1px; }
+.grade-ecg-connector{
+  width:34px; height:22px; flex-shrink:0; position:relative;
+  background: repeating-linear-gradient(90deg, var(--border) 0 4px, transparent 4px 8px);
+  height:1px; align-self:center;
+}
+.grade-ecg-connector svg{ width:100%; height:22px; display:block; overflow:visible; }
+.grade-ecg-connector path{ stroke:var(--coral); stroke-width:1.6; fill:none; }
+
+.uni-card-metrics{
+  display:grid; grid-template-columns:1fr 1fr; gap:10px;
+  padding-top:12px; border-top:1px dashed var(--border-soft);
+}
+.metric-box .metric-label{ font-size:0.68rem; color:var(--text-faint); font-weight:600; }
+.metric-box .metric-value{ font-family:var(--font-data); font-size:0.98rem; font-weight:700; color:var(--text-main); margin-top:2px; }
+
+.uni-card-footer{
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:0.78rem; color:var(--blue-main); font-weight:600;
+  margin-top:2px;
+}
+
+/* ============================================================================
+   TABLE VIEW
+============================================================================ */
+.data-table{ width:100%; border-collapse:collapse; background:var(--surface); border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-sm); }
+.data-table thead th{
+  background:var(--navy-deep); color:#EAF4F8; font-size:0.76rem; font-weight:600;
+  padding:12px 14px; text-align:left; white-space:nowrap;
+}
+.data-table tbody td{ padding:12px 14px; font-size:0.85rem; border-bottom:1px solid var(--border-soft); }
+.data-table tbody tr{ cursor:pointer; transition:background 0.12s; }
+.data-table tbody tr:hover{ background:var(--bg); }
+.data-table tbody tr:last-child td{ border-bottom:none; }
+.data-table .fav-btn{ font-size:0.95rem; }
+
+/* ============================================================================
+   EMPTY STATE
+============================================================================ */
+.empty-state{ text-align:center; padding:80px 20px; color:var(--text-faint); }
+.empty-state i{ font-size:2.2rem; margin-bottom:14px; color:var(--border); }
+
+/* ============================================================================
+   교과 반영 기준 섹션
+============================================================================ */
+.reflect-section{ background:var(--surface); padding:60px 24px; border-top:1px solid var(--border-soft); }
+.reflect-inner{ max-width:1000px; margin:0 auto; }
+.section-heading .eyebrow{
+  font-size:0.74rem; font-weight:700; color:var(--mint); text-transform:uppercase; letter-spacing:0.05em;
+}
+.section-heading h2{ font-size:1.5rem; font-weight:800; color:var(--navy-deep); margin:8px 0 10px; }
+.section-heading p{ color:var(--text-sub); max-width:640px; }
+
+.reflect-tool{ margin-top:28px; }
+.reflect-select-wrap{ margin-bottom:20px; }
+.reflect-select-wrap label{ display:block; font-size:0.78rem; font-weight:600; color:var(--text-sub); margin-bottom:6px; }
+#reflectUniSelect{
+  width:100%; max-width:360px; padding:11px 14px; border:1px solid var(--border);
+  border-radius:10px; font-size:0.9rem; color:var(--text-main); background:var(--bg);
+}
+
+.reflect-detail{
+  background:var(--bg); border:1px solid var(--border-soft); border-radius:var(--radius-md);
+  padding:24px; display:grid; grid-template-columns:1fr 1.2fr; gap:28px;
+}
+.reflect-ratio-bars{ display:flex; flex-direction:column; gap:12px; }
+.ratio-bar-row{ display:flex; align-items:center; gap:10px; }
+.ratio-bar-label{ width:64px; font-size:0.82rem; font-weight:600; color:var(--text-sub); flex-shrink:0; }
+.ratio-bar-track{ flex:1; height:10px; background:var(--border-soft); border-radius:999px; overflow:hidden; }
+.ratio-bar-fill{ height:100%; background:linear-gradient(90deg, var(--blue-main), var(--mint)); border-radius:999px; }
+.ratio-bar-pct{ width:36px; text-align:right; font-family:var(--font-data); font-size:0.82rem; font-weight:700; color:var(--navy-deep); }
+
+.reflect-info-list{ display:flex; flex-direction:column; gap:14px; }
+.reflect-info-item .ri-label{ font-size:0.72rem; font-weight:700; color:var(--text-faint); text-transform:uppercase; margin-bottom:4px; }
+.reflect-info-item .ri-value{ font-size:0.88rem; color:var(--text-main); }
+.reflect-subjects{ display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+
+/* ============================================================================
+   FOOTER
+============================================================================ */
+.site-footer{ background:var(--navy-deep); color:#CBDCE6; padding:48px 24px 32px; }
+.footer-inner{
+  max-width:1280px; margin:0 auto; display:grid;
+  grid-template-columns:1.2fr 1fr 1.2fr; gap:36px;
+}
+.footer-message{ display:flex; gap:14px; }
+.footer-message i{ font-size:1.4rem; color:var(--mint); flex-shrink:0; margin-top:2px; }
+.footer-message p{ font-size:0.9rem; color:#EAF4F8; }
+.footer-links h4, .footer-disclaimer h4{
+  font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;
+  color:#8FA9BA; margin-bottom:12px;
+}
+.footer-links li{ margin-bottom:9px; }
+.footer-links a{ font-size:0.85rem; display:flex; align-items:center; gap:7px; transition:color 0.15s; }
+.footer-links a:hover{ color:var(--mint); }
+.footer-links a i{ font-size:0.72rem; opacity:0.7; }
+.footer-disclaimer p{ font-size:0.78rem; color:#9FB6C4; line-height:1.7; }
+
+/* ============================================================================
+   MODAL
+============================================================================ */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(11,32,48,0.55);
+  display:flex; align-items:center; justify-content:center; z-index:300;
+  padding:24px; backdrop-filter: blur(2px);
+  animation: fade-in 0.18s ease-out;
+}
+@keyframes fade-in{ from{opacity:0;} to{opacity:1;} }
+.modal-panel{
+  background:var(--surface); border-radius:var(--radius-lg);
+  max-width:640px; width:100%; max-height:88vh; overflow-y:auto;
+  box-shadow:var(--shadow-lg); position:relative;
+  animation: modal-pop 0.22s cubic-bezier(.2,.9,.3,1.2);
+}
+.modal-panel-wide{ max-width:960px; }
+@keyframes modal-pop{ from{ transform:scale(0.94) translateY(8px); opacity:0; } to{ transform:scale(1) translateY(0); opacity:1; } }
+.modal-close{
+  position:absolute; top:16px; right:16px; z-index:5;
+  width:34px; height:34px; border-radius:50%; background:var(--bg);
+  color:var(--text-sub); display:flex; align-items:center; justify-content:center;
+}
+.modal-close:hover{ background:var(--coral-soft); color:var(--coral); }
+.modal-body{ padding:32px; }
+
+.modal-header{ display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+.modal-uni-id{
+  width:52px; height:52px; border-radius:14px; color:#fff; font-weight:800;
+  font-size:1.25rem; display:flex; align-items:center; justify-content:center; font-family:var(--font-data);
+}
+.modal-header h2{ font-size:1.35rem; font-weight:800; color:var(--navy-deep); }
+.modal-header .modal-sub{ font-size:0.82rem; color:var(--text-sub); margin-top:2px; }
+
+.modal-tags{ display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 24px; }
+
+.modal-section{ margin-bottom:28px; }
+.modal-section-title{
+  font-size:0.9rem; font-weight:700; color:var(--navy-deep);
+  display:flex; align-items:center; gap:7px; margin-bottom:14px;
+}
+.modal-section-title i{ color:var(--mint); }
+
+.admission-type-cards{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+.admission-type-card{
+  background:var(--bg); border:1px solid var(--border-soft); border-radius:12px; padding:14px;
+}
+.admission-type-card .at-name{ font-size:0.78rem; font-weight:700; color:var(--text-main); margin-bottom:8px; }
+.admission-type-card .at-recruit{ font-size:0.72rem; color:var(--text-sub); margin-top:8px; }
+
+.chart-wrap{ background:var(--bg); border-radius:12px; padding:16px; border:1px solid var(--border-soft); }
+.chart-canvas-box{ position:relative; height:240px; }
+.chart-legend-note{ font-size:0.72rem; color:var(--text-faint); margin-top:10px; text-align:center; }
+
+.subject-ratio-inline{ display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+
+.modal-footer-links{ display:flex; gap:10px; margin-top:8px; }
+
+/* 미래(2028학년도) 입시계획 안내 섹션 - 현재 입결과 확실히 구분되는 톤 */
+.future-plan-title{ color:#B45309 !important; }
+.future-plan-title i{ color:#D97706 !important; }
+.future-plan-box{
+  background: repeating-linear-gradient(135deg, #FFF8EC, #FFF8EC 10px, #FFF3DE 10px, #FFF3DE 20px);
+  border: 2px dashed #E8B95C;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.future-plan-source{
+  font-size:0.76rem; font-weight:700; color:#92640A;
+  display:flex; align-items:center; gap:7px; margin-bottom:14px;
+  background:#FFFFFF; border:1px solid #F0D8A0; border-radius:8px; padding:8px 12px;
+}
+.future-plan-subhead{
+  font-size:0.76rem; font-weight:700; color:#92640A; text-transform:uppercase;
+  letter-spacing:0.03em; margin:16px 0 8px;
+}
+.future-recruit-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:6px; }
+.future-recruit-row{
+  display:flex; justify-content:space-between; align-items:center;
+  background:#FFFFFF; border:1px solid #F0D8A0; border-radius:8px; padding:7px 10px;
+  font-size:0.78rem;
+}
+.future-recruit-row .fr-type{ color:#6B4A08; font-weight:500; }
+.future-recruit-row .fr-count{ font-family:var(--font-data); font-weight:800; color:#B45309; }
+.future-plan-changes{ padding-left:18px; display:flex; flex-direction:column; gap:8px; }
+.future-plan-changes li{ font-size:0.82rem; color:#6B4A08; line-height:1.65; }
+.future-grade-scale{ display:flex; flex-wrap:wrap; gap:6px; }
+.future-grade-scale-caption{ font-size:0.7rem; color:#92640A; margin-top:6px; }
+.future-method-grid{ display:flex; flex-direction:column; gap:6px; }
+.future-method-row{
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  background:#FFFFFF; border:1px solid #F0D8A0; border-radius:8px; padding:8px 12px;
+}
+.future-method-row .fm-type{ font-size:0.78rem; font-weight:700; color:#6B4A08; flex-shrink:0; }
+.future-method-row .fm-method{ font-size:0.78rem; color:#6B4A08; text-align:right; }
+.fg-cell{
+  background:#FFFFFF; border:1px solid #F0D8A0; border-radius:8px;
+  padding:6px 10px; text-align:center; min-width:56px;
+}
+.fg-cell .fg-grade{ font-size:0.66rem; color:#92640A; font-weight:600; }
+.fg-cell .fg-score{ font-family:var(--font-data); font-size:0.85rem; font-weight:800; color:#B45309; }
+.future-plan-note{
+  display:flex; align-items:flex-start; gap:7px; font-size:0.74rem; color:#92640A;
+  margin-top:16px; padding-top:14px; border-top:1px dashed #E8B95C; line-height:1.6;
+}
+.future-plan-note i{ margin-top:2px; flex-shrink:0; }
+.modal-link-btn{
+  flex:1; text-align:center; padding:11px; border-radius:10px; font-size:0.84rem; font-weight:600;
+  border:1px solid var(--border);
+}
+.modal-link-btn.primary{ background:var(--navy-deep); color:#fff; border-color:var(--navy-deep); }
+.modal-link-btn.primary:hover{ background:var(--blue-main); }
+.modal-link-btn:not(.primary):hover{ background:var(--bg); }
+
+/* 비교 모달 */
+.compare-grid{ display:grid; gap:16px; }
+.compare-col-head{ font-size:1.05rem; font-weight:800; color:var(--navy-deep); margin-bottom:14px; }
+.compare-table{ width:100%; border-collapse:collapse; }
+.compare-table th{ text-align:left; font-size:0.72rem; color:var(--text-faint); font-weight:700; padding:10px 8px; text-transform:uppercase; white-space:nowrap; }
+.compare-table td{ padding:10px 8px; font-size:0.85rem; border-top:1px solid var(--border-soft); vertical-align:top; }
+.compare-table td.metric-name{ color:var(--text-sub); font-weight:600; white-space:nowrap; }
+
+/* ============================================================================
+   RESPONSIVE
+============================================================================ */
+@media (max-width: 980px){
+  .hero-inner{ grid-template-columns:1fr; }
+  .footer-inner{ grid-template-columns:1fr; gap:28px; }
+  .reflect-detail{ grid-template-columns:1fr; }
+  .admission-type-cards{ grid-template-columns:1fr; }
+}
+@media (max-width: 720px){
+  .header-inner{ flex-wrap:wrap; }
+  .header-search{ order:3; max-width:none; width:100%; }
+  .header-nav{ margin-left:0; }
+  .nav-btn span{ display:none; }
+  .controls{ position:static; }
+  .sort-group{ margin-left:0; width:100%; }
+  .hero{ padding:36px 18px 28px; }
+  .hero-copy h1{ font-size:1.7rem; }
+  .card-grid{ grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .pulse-line{ animation:none; stroke-dashoffset:0; }
+  .modal-panel{ animation:none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     데이터 정확도 안내 배너 (최상단 고정 안내) - 반드시 눈에 띄게 노출
+========================================================================== -->
+<div class="accuracy-banner" id="accuracyBanner">
+  <i class="fa-solid fa-circle-info"></i>
+  <span>
+    이 사이트의 등급·백분위·경쟁률 수치는 <strong>대학 서열 및 최근 입시 동향을 참고한 예시/추정 데이터</strong>입니다.
+    실제 지원 전에는 반드시 <a href="https://www.adiga.kr" target="_blank" rel="noopener">대학어디가(adiga.kr)</a> 및
+    각 대학 입학처 공식 발표 자료로 재확인하세요.
+  </span>
+  <button id="closeBanner" aria-label="배너 닫기"><i class="fa-solid fa-xmark"></i></button>
+</div>
+
+<!-- ==========================================================================
+     헤더 & 내비게이션
+========================================================================== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark"><i class="fa-solid fa-heart-pulse"></i></span>
+      <span class="logo-text">
+        <strong>2027 간호학과</strong>
+        <em>입시 헬퍼</em>
+      </span>
+    </a>
+
+    <div class="header-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="headerSearch" placeholder="대학명, 지역으로 검색 (예: 부산, 연세대)">
+    </div>
+
+    <nav class="header-nav">
+      <button class="nav-btn" data-scroll="#listSection"><i class="fa-solid fa-table-list"></i> 입결 비교</button>
+      <button class="nav-btn" data-scroll="#reflectSection"><i class="fa-solid fa-book-open"></i> 교과반영기준</button>
+      <button class="nav-btn favorite-nav" id="openFavoritesBtn">
+        <i class="fa-solid fa-heart"></i> 찜한 대학 <span class="badge" id="favCountBadge">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ==========================================================================
+     Hero / Summary Banner
+========================================================================== -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">SEND-OFF · 2027학년도 대입을 준비하는 딸에게</span>
+      <h1>네가 그리는 하얀 가운의 꿈,<br>오늘의 한 걸음이 그 길이 될 거야.</h1>
+      <p>전국 간호학과 보유 18개 대학의 수시 입결을 한 화면에서 검색하고 비교해보세요.
+         9등급제와 2028학년도부터 적용되는 5등급제 환산 등급을 함께 확인할 수 있어요.</p>
+      <div class="hero-pulse" aria-hidden="true">
+        <svg viewBox="0 0 600 60" preserveAspectRatio="none">
+          <polyline class="pulse-line" points="0,30 120,30 145,8 165,52 190,30 600,30" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero-stats" id="heroStats">
+      <!-- JS로 채워짐: 등록 대학 수 / 평균 수시교과 70%cut / 평균 학생부종합 70%cut -->
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     Search & Filter Controls
+========================================================================== -->
+<section class="controls" id="listSection">
+  <div class="controls-inner">
+    <div class="filter-row">
+      <div class="filter-group">
+        <label>전형 구분</label>
+        <div class="chip-group" data-filter="admissionType">
+          <button class="chip active" data-value="all">전체</button>
+          <button class="chip" data-value="gyogwa">수시 · 학생부교과</button>
+          <button class="chip" data-value="jonghap">수시 · 학생부종합</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>지역</label>
+        <div class="chip-group" data-filter="region">
+          <button class="chip active" data-value="all">전체</button>
+          <button class="chip" data-value="수도권">수도권</button>
+          <button class="chip" data-value="지방">지방</button>
+        </div>
+      </div>
+
+      <div class="filter-group sort-group">
+        <label for="sortSelect">정렬</label>
+        <select id="sortSelect">
+          <option value="name">대학명순</option>
+          <option value="cutBest">입결 높은순 (등급/백분위 우수)</option>
+          <option value="competition">경쟁률 높은순</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result-meta">
+      <span id="resultCount">18개 대학</span>
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="grid" aria-label="카드형 보기"><i class="fa-solid fa-grip"></i></button>
+        <button class="view-btn" data-view="table" aria-label="표로 보기"><i class="fa-solid fa-table"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     즐겨찾기 바 (하나라도 찜한 경우에만 노출)
+========================================================================== -->
+<div class="favorites-bar" id="favoritesBar" hidden>
+  <div class="favorites-bar-inner">
+    <span class="favorites-label"><i class="fa-solid fa-heart"></i> 찜한 대학</span>
+    <div class="favorites-chips" id="favoritesChips"></div>
+    <button class="compare-btn" id="compareBtn" disabled>
+      <i class="fa-solid fa-scale-balanced"></i> 선택 비교하기 (<span id="compareSelCount">0</span>/3)
+    </button>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     University Cards / Table (Main Content)
+========================================================================== -->
+<main class="main-content">
+  <div id="cardGrid" class="card-grid"></div>
+
+  <table id="dataTable" class="data-table" hidden>
+    <thead>
+      <tr>
+        <th></th>
+        <th>대학명</th>
+        <th>지역</th>
+        <th>구분</th>
+        <th>수시 교과 70%cut</th>
+        <th>수시 종합 70%cut</th>
+        <th>경쟁률</th>
+        <th>모집인원</th>
+      </tr>
+    </thead>
+    <tbody id="dataTableBody"></tbody>
+  </table>
+
+  <div class="empty-state" id="emptyState" hidden>
+    <i class="fa-solid fa-magnifying-glass-minus"></i>
+    <p>조건에 맞는 대학이 없어요. 검색어나 필터를 조정해보세요.</p>
+  </div>
+</main>
+
+<!-- ==========================================================================
+     교과 반영 기준 안내 섹션
+========================================================================== -->
+<section class="reflect-section" id="reflectSection">
+  <div class="reflect-inner">
+    <div class="section-heading">
+      <span class="eyebrow">교과 반영 기준 안내</span>
+      <h2>대학마다 국어·수학·영어·탐구를 반영하는 비율이 달라요</h2>
+      <p>카드를 클릭하면 대학별 반영 과목, 영역별 반영 비율, 석차등급 산출 방식을 자세히 볼 수 있어요.
+         아래는 대학을 선택해 반영 비율을 빠르게 비교하는 도구예요.</p>
+    </div>
+
+    <div class="reflect-tool">
+      <div class="reflect-select-wrap">
+        <label for="reflectUniSelect">대학 선택</label>
+        <select id="reflectUniSelect"></select>
+      </div>
+      <div id="reflectDetail" class="reflect-detail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     Footer
+========================================================================== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-message">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <p><strong>네가 걷는 모든 길을 응원해.</strong><br>
+      네가 흘린 노력의 시간은 절대 너를 배신하지 않을 거야. 언제나 네 편이야, 파이팅! 💙</p>
+    </div>
+    <div class="footer-links">
+      <h4>입시 정보 참고 링크</h4>
+      <ul>
+        <li><a href="https://www.adiga.kr" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> 대학어디가 (adiga.kr)</a></li>
+        <li><a href="https://www.moe.go.kr" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> 교육부 (moe.go.kr)</a></li>
+        <li><a href="https://www.kcue.or.kr" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> 한국대학교육협의회</a></li>
+        <li><a href="https://www.suneung.re.kr" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> 한국교육과정평가원(수능)</a></li>
+      </ul>
+    </div>
+    <div class="footer-disclaimer">
+      <h4>데이터 안내</h4>
+      <p>본 사이트의 입결 수치는 학습·비교 참고용 예시 데이터이며, 실제 대학 발표 자료와 다를 수 있습니다.
+      5등급제 환산 등급은 2028학년도부터 적용되는 등급 비율(1등급 10% · 2등급 34% · 3등급 66% · 4등급 90% · 5등급 100%)을
+      기준으로 한 통계적 추정치입니다.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ==========================================================================
+     상세보기 모달
+========================================================================== -->
+<div class="modal-overlay" id="detailModal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     비교 모달 (2~3개 대학)
+========================================================================== -->
+<div class="modal-overlay" id="compareModal" hidden>
+  <div class="modal-panel modal-panel-wide" role="dialog" aria-modal="true">
+    <button class="modal-close" id="compareModalClose" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-body" id="compareModalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   data.js
+   ----------------------------------------------------------------------------
+   전국 주요 간호학과 보유 대학 입결(입시결과) 데이터
+   - 대학명 / 지역 / 국공립·사립 여부 / 부속병원 보유 여부는 실제 사실관계를 반영했습니다.
+   - 등급컷·백분위·경쟁률 등 "수치"는 공개된 특정 연도의 확정 공식 통계가 아니라,
+     대학 서열 및 최근 간호학과 입시 동향을 참고하여 만든 예시/추정 데이터입니다.
+     ⚠️ 실제 지원 시에는 반드시 대학어디가(adiga.kr) 및 각 대학 입학처 공식 자료로
+        재확인해야 합니다. (각 카드/모달 하단에 원문 확인 링크를 제공합니다)
+   ============================================================================ */
+
+// 9등급제 누적 백분위 컷 (등급 경계값, 1등급 상단부터 누적 %)
+const NINE_GRADE_CUM = [4, 11, 23, 40, 60, 77, 89, 96, 100];
+// 2028학년도 대입부터 적용되는 5등급제 누적 백분위 컷
+const FIVE_GRADE_CUM = [10, 34, 66, 90, 100];
+
+/**
+ * 9등급제 소수점 등급(예: 1.15)을 5등급제 환산 등급으로 근사 변환합니다.
+ * 방법: 9등급제 등급 값을 "해당 등급 구간 내 위치"까지 고려해 누적 백분위(%)로 먼저 환산한 뒤,
+ *       동일한 누적 백분위가 5등급제에서는 몇 등급대에 해당하는지를 다시 환산합니다.
+ * ※ 교육부 공식 환산표가 아닌 통계적 추정 로직입니다. UI에는 항상 "추정치" 표기가 함께 노출됩니다.
+ */
+function convertNineToFiveGrade(grade9) {
+  if (grade9 == null || isNaN(grade9)) return null;
+  const g = Math.min(Math.max(grade9, 1), 9);
+  const lower = Math.floor(g) - 1; // 0-indexed 하한 등급
+  const frac = g - Math.floor(g);
+  const prevCum = lower === 0 ? 0 : NINE_GRADE_CUM[lower - 1];
+  const curCum = NINE_GRADE_CUM[lower];
+  const percentile = prevCum + (curCum - prevCum) * frac;
+
+  // percentile 위치가 5등급제 누적표의 어느 구간인지 탐색
+  for (let i = 0; i < FIVE_GRADE_CUM.length; i++) {
+    const prev5 = i === 0 ? 0 : FIVE_GRADE_CUM[i - 1];
+    const cur5 = FIVE_GRADE_CUM[i];
+    if (percentile <= cur5) {
+      const within = (percentile - prev5) / (cur5 - prev5);
+      return +Math.min(5, i + 1 + within).toFixed(2);
+    }
+  }
+  return 5.0;
+}
+
+// 전국 간호학과 보유 대학 (18개교) — 실제 존재하는 대학/캠퍼스입니다.
+const universities = [
+  {
+    id: 1, name: "서울대학교", region: "서울", regionGroup: "수도권", type: "국립",
+    hasHospital: true, tags: ["국립대", "자대병원", "최상위권"],
+    logoColor: "#1D3557",
+    admission: {
+      gyogwa: { label: "학생부교과", recruitCount: 8, competitionRate: "4.2:1",
+        years: { "2024": 1.12, "2025": 1.10, "2026": 1.08 } },
+      jonghap: { label: "학생부종합(일반전형)", recruitCount: 22, competitionRate: "6.8:1",
+        years: { "2024": 1.35, "2025": 1.30, "2026": 1.28 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 25, 수학: 25, 영어: 20, 탐구: 30 },
+      method: "전 과목 석차등급 반영, 진로선택과목은 성취도(A/B/C)를 등급으로 환산하여 반영",
+      note: "국어·수학·영어·사회/과학(탐구) 전 과목 석차등급 반영"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 2, name: "연세대학교(신촌)", region: "서울", regionGroup: "수도권", type: "사립",
+    hasHospital: true, tags: ["사립대", "자대병원(세브란스)", "최상위권"],
+    logoColor: "#003876",
+    admission: {
+      gyogwa: { label: "학생부교과(추천형)", recruitCount: 10, competitionRate: "5.1:1",
+        years: { "2024": 1.20, "2025": 1.18, "2026": 1.15 } },
+      jonghap: { label: "학생부종합(활동우수형)", recruitCount: 25, competitionRate: "9.4:1",
+        years: { "2024": 1.55, "2025": 1.48, "2026": 1.42 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 30, 수학: 20, 영어: 20, 탐구: 30 },
+      method: "학년별 반영 비율 동일(1:1:1), 전 과목 석차등급 반영",
+      note: "학년별 반영 비율 동일(1:1:1)"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 3, name: "고려대학교", region: "서울", regionGroup: "수도권", type: "사립",
+    hasHospital: true, tags: ["사립대", "자대병원", "최상위권"],
+    logoColor: "#8B0000",
+    admission: {
+      gyogwa: { label: "학교추천전형", recruitCount: 9, competitionRate: "4.8:1",
+        years: { "2024": 1.25, "2025": 1.22, "2026": 1.19 } },
+      jonghap: { label: "학업우수형", recruitCount: 20, competitionRate: "8.7:1",
+        years: { "2024": 1.60, "2025": 1.52, "2026": 1.47 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)", "한국사"],
+      ratio: { 국어: 25, 수학: 25, 영어: 25, 탐구: 25 },
+      method: "전 과목 석차등급 반영, 한국사는 감점 방식으로 별도 반영",
+      note: "한국사는 감점 방식으로 별도 반영"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 4, name: "이화여자대학교", region: "서울", regionGroup: "수도권", type: "사립",
+    hasHospital: true, tags: ["사립대", "여자대학", "자대병원"],
+    logoColor: "#00693E",
+    admission: {
+      gyogwa: { label: "학생부교과(고교추천)", recruitCount: 15, competitionRate: "5.5:1",
+        years: { "2024": 1.30, "2025": 1.27, "2026": 1.24 } },
+      jonghap: { label: "미래인재전형", recruitCount: 30, competitionRate: "7.9:1",
+        years: { "2024": 1.65, "2025": 1.58, "2026": 1.54 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 20, 수학: 30, 영어: 20, 탐구: 30 },
+      method: "자연계열 특성상 수학·탐구 비중 상향, 전 과목 석차등급 반영",
+      note: "자연계열 특성상 수학·탐구 비중 상향"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 5, name: "중앙대학교", region: "서울", regionGroup: "수도권", type: "사립",
+    hasHospital: true, tags: ["사립대", "자대병원", "수도권 인기학과"],
+    logoColor: "#004098",
+    admission: {
+      gyogwa: { label: "학생부교과(지역균형)", recruitCount: 18, competitionRate: "6.9:1",
+        years: { "2024": 1.55, "2025": 1.50, "2026": 1.46 } },
+      jonghap: { label: "CAU탐구형인재", recruitCount: 28, competitionRate: "10.2:1",
+        years: { "2024": 1.90, "2025": 1.82, "2026": 1.76 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 25, 수학: 25, 영어: 25, 탐구: 25 },
+      method: "전 과목 석차등급 반영, 진로선택과목 성취도 A=1등급 환산",
+      note: "진로선택과목 성취도 A=1등급 환산"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 6, name: "경희대학교", region: "서울", regionGroup: "수도권", type: "사립",
+    hasHospital: true, tags: ["사립대", "자대병원(경희의료원)"],
+    logoColor: "#6A1B9A",
+    admission: {
+      gyogwa: { label: "학생부교과(지역균형)", recruitCount: 16, competitionRate: "6.3:1",
+        years: { "2024": 1.60, "2025": 1.55, "2026": 1.50 } },
+      jonghap: { label: "네오르네상스전형", recruitCount: 24, competitionRate: "9.8:1",
+        years: { "2024": 1.95, "2025": 1.87, "2026": 1.80 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 30, 수학: 20, 영어: 20, 탐구: 30 },
+      method: "전 과목 석차등급 반영, 학년별 가중치 없음(동일 비율)",
+      note: "학년별 가중치 없음(동일 비율)"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 7, name: "한양대학교", region: "서울", regionGroup: "수도권", type: "사립",
+    hasHospital: true, tags: ["사립대", "자대병원"],
+    logoColor: "#0E4A84",
+    admission: {
+      gyogwa: { label: "학생부교과(지역균형)", recruitCount: 12, competitionRate: "7.1:1",
+        years: { "2024": 1.45, "2025": 1.40, "2026": 1.36 } },
+      jonghap: { label: "학생부종합(일반)", recruitCount: 20, competitionRate: "11.5:1",
+        years: { "2024": 1.75, "2025": 1.68, "2026": 1.63 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 25, 수학: 30, 영어: 20, 탐구: 25 },
+      method: "전 과목 석차등급 반영",
+      note: "전 과목 석차등급 반영"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 8, name: "아주대학교", region: "경기(수원)", regionGroup: "수도권", type: "사립",
+    hasHospital: true, tags: ["사립대", "자대병원", "경기권"],
+    logoColor: "#00529B",
+    admission: {
+      gyogwa: { label: "학생부교과(교과우수자)", recruitCount: 20, competitionRate: "6.0:1",
+        years: { "2024": 1.70, "2025": 1.65, "2026": 1.60 } },
+      jonghap: { label: "ACE전형(종합)", recruitCount: 22, competitionRate: "8.5:1",
+        years: { "2024": 2.05, "2025": 1.96, "2026": 1.90 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 25, 수학: 25, 영어: 25, 탐구: 25 },
+      method: "전 과목 석차등급 반영, 진로선택과목 별도 정성평가 반영",
+      note: "전 과목 석차등급 반영"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 9, name: "인하대학교", region: "인천", regionGroup: "수도권", type: "사립",
+    hasHospital: true, tags: ["사립대", "자대병원", "인천권"],
+    logoColor: "#004B93",
+    admission: {
+      gyogwa: { label: "학생부교과(인하미래인재)", recruitCount: 24, competitionRate: "5.8:1",
+        years: { "2024": 1.85, "2025": 1.78, "2026": 1.72 } },
+      jonghap: { label: "학생부종합(인하미래인재II)", recruitCount: 18, competitionRate: "7.6:1",
+        years: { "2024": 2.15, "2025": 2.05, "2026": 1.98 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 30, 수학: 25, 영어: 20, 탐구: 25 },
+      method: "전 과목 석차등급 반영",
+      note: "전 과목 석차등급 반영"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 10, name: "가천대학교", region: "경기(성남)", regionGroup: "수도권", type: "사립",
+    hasHospital: true, tags: ["사립대", "자대병원(길병원)", "경기권"],
+    logoColor: "#8C1D40",
+    // ✅ 2026학년도 수시(학생부교과 '학생부우수자', 학생부종합 '가천바람개비') 수치는
+    //   사용자가 제공한 "2026학년도수시입시결과.xlsx"(대학 제공 공식 자료)의 간호학과 값을 그대로 반영했습니다.
+    //   2024·2025학년도 수시는 해당 자료에 없어 추세 기반 추정치입니다.
+    verified: "partial",
+    verifiedNote: "2026학년도 수시(학생부교과·학생부종합) 수치는 대학 제공 공식 입시결과 자료 기준 실측치입니다. 2024·2025학년도 수시는 추정치입니다.",
+    admission: {
+      gyogwa: { label: "학생부교과(학생부우수자)", recruitCount: 28, competitionRate: "7.5:1",
+        years: { "2024": 2.15, "2025": 2.07, "2026": 1.99 } },
+      jonghap: { label: "학생부종합(가천바람개비)", recruitCount: 33, competitionRate: "28.18:1",
+        years: { "2024": 3.05, "2025": 2.96, "2026": 2.88 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회", "과학", "한국사"],
+      ratio: { 국어: 25, 수학: 25, 영어: 25, 탐구: 25 },
+      method: "해당 학년도 전형별 반영 교과/과목의 평균(이수단위 반영)으로 학생부등급 산출. 진로선택과목은 반영하지 않으며 9등급 체계 원등급을 그대로 활용(대학 공식 자료 안내 기준)",
+      note: "가천바람개비(학생부종합)는 서류 중심 정성평가 특성상 학생부등급 분포가 학생부교과전형보다 넓게 나타남. 지역균형전형은 별도 성적산출 기준 적용"
+    },
+    // ⚠️ 아래는 2026학년도 현재 결과와 무관한 "2028학년도 대학입학전형시행계획"(2026.4.29 발표본) 요약입니다.
+    //   2028학년도부터 새 5등급제가 첫 적용되는 학년(2028년 2월 졸업예정자)을 대상으로 한 예정 계획이며,
+    //   실제 시행 전 변경될 수 있어 참고용으로만 제공합니다.
+    futurePlan2028: {
+      sourceLabel: "2028학년도 대학입학전형시행계획 (2026.4.29 발표, 한국대학교육협의회 심의 결과에 따라 변경 가능)",
+      // 1) 2028년 입학전형별 모집인원 (수시만 — 정시 제외)
+      recruitByType: [
+        { type: "논술", count: 75 },
+        { type: "학생부교과 · 학생부우수자", count: 28 },
+        { type: "학생부교과 · 지역균형", count: 15 },
+        { type: "학생부교과 · 농어촌(교과)", count: 3 },
+        { type: "학생부교과 · 특성화고교", count: 2 },
+        { type: "학생부종합 · 가천바람개비", count: 33 },
+        { type: "학생부종합 · 기회균형", count: 4 },
+        { type: "학생부종합 · 농어촌(종합)", count: 2 }
+      ],
+      // 2) 교과반영방법 (전형별 반영교과·산출방식 + 배점표)
+      subjectMethod: {
+        byType: [
+          { type: "학생부우수자 · 농어촌(교과)", detail: "반영교과 전체과목 중 국어·수학·영어 교과군에서 5과목, 사회·과학 교과군에서 5과목을 미반영 처리 후 나머지 과목 평균(이수단위 반영). 석차등급이 산출된 과목만 해당" },
+          { type: "특성화고교", detail: "반영교과(국어·수학·영어·사회·과학) 전체 과목의 평균(이수단위 반영)" },
+          { type: "지역균형", detail: "사회·과학 교과 중 성적이 우수한 10개 과목만 반영(이수단위 평균). 2028년 2월 졸업예정자는 성취도(A~E) 반영, 기존 졸업자는 원점수 반영으로 이원화" }
+        ],
+        gradeScale9: { label: "9등급제 배점(졸업자 등 기존 체계 대상)", scale: [100, 99.4, 99, 98.3, 98, 97.2, 85, 60.1, 30] }
+      },
+      // 3) 전형방법 (서류/면접 등 단계별 비율)
+      admissionMethods: [
+        { type: "논술", method: "논술 100%" },
+        { type: "학생부우수자", method: "학생부교과 100%" },
+        { type: "지역균형", method: "1단계: 학생부교과 100%(5배수) · 2단계: 1단계 50% + 면접 50%" },
+        { type: "농어촌(교과)", method: "학생부교과 100%" },
+        { type: "특성화고교", method: "1단계: 학생부교과 100%(5배수) · 2단계: 1단계 50% + 면접 50%" },
+        { type: "가천바람개비", method: "1단계: 서류 100%(4배수) · 2단계: 1단계 50% + 면접 50%" },
+        { type: "기회균형", method: "1단계: 서류 100%(4배수) · 2단계: 1단계 50% + 면접 50%" },
+        { type: "농어촌(종합)", method: "1단계: 서류 100%(4배수) · 2단계: 1단계 50% + 면접 50%" }
+      ],
+      note: "이 내용은 2026학년도 재학생(2027학년도 대입 대상자)에게는 적용되지 않는 미래 계획이며, 5등급제 배점 세부 구간 등 일부는 원문 표 구조상 완전히 추출되지 않아 정확한 수치는 대학 입학처 공식 모집요강을 확인해야 합니다."
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 11, name: "연세대학교(미래캠퍼스)", region: "강원(원주)", regionGroup: "지방", type: "사립",
+    hasHospital: true, tags: ["사립대", "자대병원(원주세브란스)", "지방 거점"],
+    logoColor: "#003876",
+    admission: {
+      gyogwa: { label: "학생부교과(교과우수자)", recruitCount: 22, competitionRate: "5.0:1",
+        years: { "2024": 1.75, "2025": 1.70, "2026": 1.66 } },
+      jonghap: { label: "학생부종합(학교생활우수자)", recruitCount: 16, competitionRate: "6.8:1",
+        years: { "2024": 2.05, "2025": 1.96, "2026": 1.90 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 25, 수학: 25, 영어: 25, 탐구: 25 },
+      method: "전 과목 석차등급 반영",
+      note: "전 과목 석차등급 반영"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 12, name: "강원대학교", region: "강원(춘천)", regionGroup: "지방", type: "국립",
+    hasHospital: true, tags: ["국립대", "자대병원", "지방 거점 국립대"],
+    logoColor: "#00447C",
+    admission: {
+      gyogwa: { label: "학생부교과(일반전형)", recruitCount: 28, competitionRate: "4.6:1",
+        years: { "2024": 2.10, "2025": 2.02, "2026": 1.95 } },
+      jonghap: { label: "미래인재전형(종합)", recruitCount: 14, competitionRate: "6.1:1",
+        years: { "2024": 2.35, "2025": 2.25, "2026": 2.18 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 30, 수학: 20, 영어: 20, 탐구: 30 },
+      method: "전 과목 석차등급 반영, 국립대 특성상 지역인재전형 별도 운영",
+      note: "지역인재전형 별도 트랙 운영"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 13, name: "충남대학교", region: "대전", regionGroup: "지방", type: "국립",
+    hasHospital: true, tags: ["국립대", "자대병원", "지방 거점 국립대"],
+    logoColor: "#003764",
+    admission: {
+      gyogwa: { label: "학생부교과(일반전형)", recruitCount: 24, competitionRate: "5.2:1",
+        years: { "2024": 1.90, "2025": 1.83, "2026": 1.77 } },
+      jonghap: { label: "PRISM인재전형(종합)", recruitCount: 16, competitionRate: "7.0:1",
+        years: { "2024": 2.20, "2025": 2.10, "2026": 2.02 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 25, 수학: 25, 영어: 25, 탐구: 25 },
+      method: "전 과목 석차등급 반영, 지역인재전형 별도 운영",
+      note: "전 과목 석차등급 반영"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 14, name: "충북대학교", region: "충북(청주)", regionGroup: "지방", type: "국립",
+    hasHospital: true, tags: ["국립대", "자대병원", "지방 거점 국립대"],
+    logoColor: "#002F6C",
+    admission: {
+      gyogwa: { label: "학생부교과(일반전형)", recruitCount: 20, competitionRate: "4.4:1",
+        years: { "2024": 2.05, "2025": 1.97, "2026": 1.90 } },
+      jonghap: { label: "학생부종합(개신전형)", recruitCount: 12, competitionRate: "6.3:1",
+        years: { "2024": 2.30, "2025": 2.20, "2026": 2.12 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 25, 수학: 25, 영어: 25, 탐구: 25 },
+      method: "전 과목 석차등급 반영, 지역인재전형 별도 운영",
+      note: "전 과목 석차등급 반영"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 15, name: "순천향대학교", region: "충남(아산)", regionGroup: "지방", type: "사립",
+    hasHospital: true, tags: ["사립대", "자대병원", "간호학과 전통 강세"],
+    logoColor: "#1B5E20",
+    admission: {
+      gyogwa: { label: "학생부교과(일반학생)", recruitCount: 30, competitionRate: "4.0:1",
+        years: { "2024": 2.30, "2025": 2.22, "2026": 2.15 } },
+      jonghap: { label: "학생부종합(SCH인재)", recruitCount: 20, competitionRate: "5.5:1",
+        years: { "2024": 2.55, "2025": 2.45, "2026": 2.36 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 25, 수학: 25, 영어: 25, 탐구: 25 },
+      method: "전 과목 석차등급 반영",
+      note: "간호학과 정원 규모가 큰 편"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 16, name: "부산대학교", region: "부산", regionGroup: "지방", type: "국립",
+    hasHospital: true, tags: ["국립대", "자대병원", "영남권 거점 국립대"],
+    logoColor: "#00205B",
+    // ✅ 2026학년도 수치는 부산대학교가 실제 공개한
+    //   "2026학년도 부산대학교 대입전형 결과자료(공개용)" PDF의 간호대학 간호학과 데이터를 그대로 반영했습니다.
+    //   (2024·2025학년도는 해당 자료에 없어 기존과 같이 추세 기반 추정치입니다)
+    verified: true,
+    verifiedNote: "2026학년도 수치는 부산대학교 공식 발표 자료(대입전형 결과자료) 기준 실측치입니다. 2024·2025학년도는 추정치입니다.",
+    admission: {
+      gyogwa: { label: "학생부교과(학생부교과전형)", recruitCount: 10, competitionRate: "8.4:1",
+        years: { "2024": 2.55, "2025": 2.44, "2026": 2.34 } },
+      jonghap: { label: "학생부종합(지역인재전형)", recruitCount: 14, competitionRate: "7.6:1",
+        years: { "2024": 2.60, "2025": 2.49, "2026": 2.39 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회", "과학", "한국사"],
+      ratio: { 국어: 17, 수학: 17, 영어: 17, 사회: 16, 과학: 16, 한국사: 17 },
+      method: "6개 반영교과(국어·수학·영어·사회·과학·한국사) 전 과목 석차등급을 반영해 80점 만점 교과환산점수를 산출. 세부 과목별 가중치는 대학이 별도 공개하지 않아 위 비율은 균등 배분 기준 참고용입니다.",
+      note: "지역인재전형(교과·종합)은 별도 트랙으로 운영되며 모집인원이 상대적으로 많음"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 17, name: "경북대학교", region: "대구", regionGroup: "지방", type: "국립",
+    hasHospital: true, tags: ["국립대", "자대병원", "영남권 거점 국립대"],
+    logoColor: "#8B1A1A",
+    admission: {
+      gyogwa: { label: "학생부교과(지역인재)", recruitCount: 24, competitionRate: "5.3:1",
+        years: { "2024": 1.85, "2025": 1.78, "2026": 1.72 } },
+      jonghap: { label: "학생부종합(일반학생)", recruitCount: 16, competitionRate: "6.9:1",
+        years: { "2024": 2.15, "2025": 2.05, "2026": 1.98 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 25, 수학: 25, 영어: 25, 탐구: 25 },
+      method: "전 과목 석차등급 반영, 지역인재전형 비중 높음",
+      note: "전 과목 석차등급 반영"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  },
+  {
+    id: 18, name: "전남대학교", region: "광주", regionGroup: "지방", type: "국립",
+    hasHospital: true, tags: ["국립대", "자대병원", "호남권 거점 국립대"],
+    logoColor: "#004B87",
+    admission: {
+      gyogwa: { label: "학생부교과(지역인재)", recruitCount: 22, competitionRate: "4.8:1",
+        years: { "2024": 1.95, "2025": 1.88, "2026": 1.81 } },
+      jonghap: { label: "학생부종합(고교생활우수자)", recruitCount: 14, competitionRate: "6.2:1",
+        years: { "2024": 2.25, "2025": 2.15, "2026": 2.08 } }
+    },
+    subjectReflection: {
+      subjects: ["국어", "수학", "영어", "사회/과학(탐구)"],
+      ratio: { 국어: 25, 수학: 25, 영어: 25, 탐구: 25 },
+      method: "전 과목 석차등급 반영, 지역인재전형 비중 높음",
+      note: "전 과목 석차등급 반영"
+    },
+    adigaUrl: "https://www.adiga.kr"
+  }
+];
+
+</script>
+<script>
+/* ============================================================================
+   main.js
+   전국 간호학과 입결 비교 사이트 - 인터랙션 로직
+============================================================================ */
+
+(() => {
+  "use strict";
+
+  /* ------------------------------------------------------------------------
+     상태(State)
+  ------------------------------------------------------------------------ */
+  const state = {
+    search: "",
+    admissionType: "all",   // all | gyogwa | jonghap
+    region: "all",          // all | 수도권 | 지방
+    sort: "name",           // name | cutBest | competition
+    view: "grid",           // grid | table
+    favorites: new Set(loadFavorites()),
+    compareSelected: new Set()
+  };
+
+  const LATEST_YEAR = "2026";
+  const PREV_YEARS = ["2024", "2025", "2026"];
+
+  /* ------------------------------------------------------------------------
+     LocalStorage 유틸
+  ------------------------------------------------------------------------ */
+  function loadFavorites() {
+    try {
+      const raw = localStorage.getItem("nursing_helper_favorites");
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  }
+  function saveFavorites() {
+    localStorage.setItem("nursing_helper_favorites", JSON.stringify([...state.favorites]));
+  }
+
+  /* ------------------------------------------------------------------------
+     보조 함수: 대학의 대표 수치 계산
+  ------------------------------------------------------------------------ */
+  function getUni(id) { return universities.find(u => u.id === id); }
+
+  function primaryGradeCut9(uni, typeKey) {
+    const type = uni.admission[typeKey === "all" ? "gyogwa" : typeKey];
+    return type ? type.years[LATEST_YEAR] : null;
+  }
+  function primaryCompetition(uni, typeKey) {
+    const key = (typeKey === "all") ? "gyogwa" : typeKey;
+    const type = uni.admission[key];
+    return type ? parseFloat(type.competitionRate) : 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     필터링 + 정렬
+  ------------------------------------------------------------------------ */
+  function getFilteredSorted() {
+    let list = universities.filter(u => {
+      // 검색어: 대학명 또는 지역
+      const q = state.search.trim();
+      if (q && !(u.name.includes(q) || u.region.includes(q))) return false;
+      // 지역 필터
+      if (state.region !== "all" && u.regionGroup !== state.region) return false;
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (state.sort === "name") {
+        return a.name.localeCompare(b.name, "ko");
+      }
+      if (state.sort === "cutBest") {
+        // 입결이 "높다" = 커트라인이 우수(등급 낮을수록 좋음)
+        const ga = primaryGradeCut9(a, state.admissionType);
+        const gb = primaryGradeCut9(b, state.admissionType);
+        return (ga ?? 99) - (gb ?? 99);
+      }
+      if (state.sort === "competition") {
+        return primaryCompetition(b, state.admissionType) - primaryCompetition(a, state.admissionType);
+      }
+      return 0;
+    });
+
+    return list;
+  }
+
+  /* ------------------------------------------------------------------------
+     9등급 -> 5등급 이중 배지 HTML
+  ------------------------------------------------------------------------ */
+  function gradeEcgBadge(grade9) {
+    if (grade9 == null) {
+      return `<div class="grade-ecg-badge"><div class="g9"><span class="g-num">-</span></div></div>`;
+    }
+    const grade5 = convertNineToFiveGrade(grade9);
+    return `
+      <div class="grade-ecg-badge">
+        <div class="g9">
+          <div class="g-num">${grade9.toFixed(2)}</div>
+          <div class="g-cap">9등급제</div>
+        </div>
+        <div class="grade-ecg-connector">
+          <svg viewBox="0 0 34 22"><path d="M0,11 L10,11 L14,3 L18,19 L22,11 L34,11" /></svg>
+        </div>
+        <div class="g5">
+          <div class="g-num">${grade5.toFixed(2)}</div>
+          <div class="g-cap">5등급 환산(추정)</div>
+        </div>
+      </div>`;
+  }
+
+  /* ------------------------------------------------------------------------
+     카드 렌더링
+  ------------------------------------------------------------------------ */
+  function tagChip(text, cls) {
+    return `<span class="tag ${cls || ""}">${text}</span>`;
+  }
+
+  function renderCard(uni) {
+    const gyogwa9 = uni.admission.gyogwa.years[LATEST_YEAR];
+    const isFav = state.favorites.has(uni.id);
+    const initials = uni.name.slice(0, 2);
+
+    const tagHtml = uni.tags.map(t => {
+      let cls = "";
+      if (t.includes("자대병원")) cls = "tag-hospital";
+      if (t.includes("국립")) cls = "tag-national";
+      return tagChip(t, cls);
+    }).join("");
+
+    return `
+      <article class="uni-card" data-id="${uni.id}" tabindex="0" role="button" aria-label="${uni.name} 상세보기">
+        <div class="uni-card-top">
+          <div style="display:flex; gap:12px;">
+            <div class="uni-card-id" style="background:${uni.logoColor}">${initials}</div>
+            <div>
+              <div class="uni-card-name">${uni.name}</div>
+              <div class="uni-card-region"><i class="fa-solid fa-location-dot"></i>${uni.region} · ${uni.type}</div>
+            </div>
+          </div>
+          <button class="fav-btn ${isFav ? "active" : ""}" data-fav-id="${uni.id}" aria-label="찜하기">
+            <i class="fa-${isFav ? "solid" : "regular"} fa-heart"></i>
+          </button>
+        </div>
+
+        ${uni.verified === true ? `<div class="verified-badge"><i class="fa-solid fa-circle-check"></i> ${LATEST_YEAR}학년도 대학 공식자료 확인됨</div>` : ""}
+        ${uni.verified === "partial" ? `<div class="verified-badge partial"><i class="fa-solid fa-circle-check"></i> ${LATEST_YEAR}학년도 수시 공식자료 확인됨</div>` : ""}
+
+        <div class="uni-card-tags">${tagHtml}</div>
+
+        <div class="grade-badges">
+          <div class="grade-row-label"><i class="fa-solid fa-book"></i> 수시 학생부교과 70%cut (${LATEST_YEAR}학년도)</div>
+          ${gradeEcgBadge(gyogwa9)}
+        </div>
+
+        <div class="uni-card-metrics">
+          <div class="metric-box">
+            <div class="metric-label">교과 경쟁률</div>
+            <div class="metric-value">${uni.admission.gyogwa.competitionRate}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">교과 모집인원</div>
+            <div class="metric-value">${uni.admission.gyogwa.recruitCount}명</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">종합 경쟁률</div>
+            <div class="metric-value">${uni.admission.jonghap.competitionRate}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">종합 모집인원</div>
+            <div class="metric-value">${uni.admission.jonghap.recruitCount}명</div>
+          </div>
+        </div>
+
+        <div class="uni-card-footer">
+          <span>3개년 추이 · 교과반영기준 보기</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </article>`;
+  }
+
+  function renderCardGrid(list) {
+    const grid = document.getElementById("cardGrid");
+    grid.innerHTML = list.map(renderCard).join("");
+    grid.querySelectorAll(".uni-card").forEach(card => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".fav-btn")) return;
+        openDetailModal(Number(card.dataset.id));
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") openDetailModal(Number(card.dataset.id));
+      });
+    });
+    grid.querySelectorAll(".fav-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFavorite(Number(btn.dataset.favId));
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     테이블 렌더링
+  ------------------------------------------------------------------------ */
+  function renderTable(list) {
+    const tbody = document.getElementById("dataTableBody");
+    tbody.innerHTML = list.map(u => {
+      const isFav = state.favorites.has(u.id);
+      const g9 = u.admission.gyogwa.years[LATEST_YEAR];
+      const g5 = convertNineToFiveGrade(g9);
+      const j9 = u.admission.jonghap.years[LATEST_YEAR];
+      const j5 = convertNineToFiveGrade(j9);
+      return `
+        <tr data-id="${u.id}">
+          <td><button class="fav-btn ${isFav ? "active" : ""}" data-fav-id="${u.id}">
+            <i class="fa-${isFav ? "solid" : "regular"} fa-heart"></i></button></td>
+          <td><strong>${u.name}</strong></td>
+          <td>${u.region}</td>
+          <td>${u.type}</td>
+          <td>${g9.toFixed(2)}등급 <span style="color:var(--text-faint)">(5등급환산 ${g5.toFixed(2)})</span></td>
+          <td>${j9.toFixed(2)}등급 <span style="color:var(--text-faint)">(5등급환산 ${j5.toFixed(2)})</span></td>
+          <td>${u.admission.gyogwa.competitionRate}</td>
+          <td>${u.admission.gyogwa.recruitCount}명</td>
+        </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("tr").forEach(row => {
+      row.addEventListener("click", (e) => {
+        if (e.target.closest(".fav-btn")) return;
+        openDetailModal(Number(row.dataset.id));
+      });
+    });
+    tbody.querySelectorAll(".fav-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFavorite(Number(btn.dataset.favId));
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     리스트 전체 렌더 (검색/필터/정렬/뷰 반영)
+  ------------------------------------------------------------------------ */
+  function renderList() {
+    const list = getFilteredSorted();
+    document.getElementById("resultCount").textContent = `${list.length}개 대학`;
+    document.getElementById("emptyState").hidden = list.length !== 0;
+
+    const gridEl = document.getElementById("cardGrid");
+    const tableEl = document.getElementById("dataTable");
+
+    if (state.view === "grid") {
+      gridEl.hidden = false; tableEl.hidden = true;
+      renderCardGrid(list);
+    } else {
+      gridEl.hidden = true; tableEl.hidden = false;
+      renderTable(list);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     찜하기(즐겨찾기)
+  ------------------------------------------------------------------------ */
+  function toggleFavorite(id) {
+    if (state.favorites.has(id)) {
+      state.favorites.delete(id);
+      state.compareSelected.delete(id);
+    } else {
+      state.favorites.add(id);
+    }
+    saveFavorites();
+    renderList();
+    renderFavoritesBar();
+  }
+
+  function renderFavoritesBar() {
+    const bar = document.getElementById("favoritesBar");
+    const chipsWrap = document.getElementById("favoritesChips");
+    const badge = document.getElementById("favCountBadge");
+    badge.textContent = state.favorites.size;
+
+    if (state.favorites.size === 0) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+
+    chipsWrap.innerHTML = [...state.favorites].map(id => {
+      const u = getUni(id);
+      const checked = state.compareSelected.has(id) ? "checked" : "";
+      return `
+        <label class="fav-chip">
+          <input type="checkbox" data-compare-id="${id}" ${checked}>
+          ${u.name}
+          <button data-remove-fav="${id}" aria-label="찜 해제"><i class="fa-solid fa-xmark"></i></button>
+        </label>`;
+    }).join("");
+
+    chipsWrap.querySelectorAll("[data-compare-id]").forEach(cb => {
+      cb.addEventListener("change", () => {
+        const id = Number(cb.dataset.compareId);
+        if (cb.checked) {
+          if (state.compareSelected.size >= 3) {
+            cb.checked = false;
+            alert("최대 3개 대학까지 비교할 수 있어요.");
+            return;
+          }
+          state.compareSelected.add(id);
+        } else {
+          state.compareSelected.delete(id);
+        }
+        updateCompareBtn();
+      });
+    });
+    chipsWrap.querySelectorAll("[data-remove-fav]").forEach(btn => {
+      btn.addEventListener("click", () => toggleFavorite(Number(btn.dataset.removeFav)));
+    });
+
+    updateCompareBtn();
+  }
+
+  function updateCompareBtn() {
+    const btn = document.getElementById("compareBtn");
+    const count = state.compareSelected.size;
+    document.getElementById("compareSelCount").textContent = count;
+    btn.disabled = count < 2;
+  }
+
+  /* ------------------------------------------------------------------------
+     상세 모달 + Chart.js 3개년 추이
+  ------------------------------------------------------------------------ */
+  let gyogwaChartInstance = null;
+
+  function futurePlanSectionHTML(plan) {
+    const recruitRows = plan.recruitByType.map(r => `
+      <div class="future-recruit-row">
+        <span class="fr-type">${r.type}</span>
+        <span class="fr-count">${r.count}명</span>
+      </div>`).join("");
+
+    const subjectMethodItems = plan.subjectMethod.byType.map(m => `
+      <li><strong>${m.type}</strong> — ${m.detail}</li>`).join("");
+
+    const methodRows = plan.admissionMethods.map(m => `
+      <div class="future-method-row">
+        <span class="fm-type">${m.type}</span>
+        <span class="fm-method">${m.method}</span>
+      </div>`).join("");
+
+    return `
+      <div class="modal-section future-plan-section">
+        <div class="modal-section-title future-plan-title">
+          <i class="fa-solid fa-clock-rotate-left"></i> 2028학년도 예정 변경사항 (참고용 · 2026·2027학년도 결과와 무관)
+        </div>
+        <div class="future-plan-box">
+          <p class="future-plan-source"><i class="fa-solid fa-file-lines"></i> ${plan.sourceLabel}</p>
+
+          <div class="future-plan-subhead">① 2028학년도 간호학과 전형별 모집인원(예정)</div>
+          <div class="future-recruit-grid">${recruitRows}</div>
+
+          <div class="future-plan-subhead">② 교과반영방법</div>
+          <ul class="future-plan-changes">${subjectMethodItems}</ul>
+          <div class="future-grade-scale">
+            ${plan.subjectMethod.gradeScale9.scale.map((v, i) => `
+              <div class="fg-cell"><div class="fg-grade">${i + 1}등급</div><div class="fg-score">${v}점</div></div>`).join("")}
+          </div>
+          <p class="future-grade-scale-caption">${plan.subjectMethod.gradeScale9.label}</p>
+
+          <div class="future-plan-subhead">③ 전형방법 (서류·면접 등 단계별 비율)</div>
+          <div class="future-method-grid">${methodRows}</div>
+
+          <p class="future-plan-note"><i class="fa-solid fa-circle-exclamation"></i> ${plan.note}</p>
+        </div>
+      </div>`;
+  }
+
+  function admissionTypeCardHTML(type, isGrade) {
+    const latestVal = type.years[LATEST_YEAR];
+    const displayVal = isGrade
+      ? `${latestVal.toFixed(2)}등급 <span style="color:var(--text-faint); font-size:0.72rem;">(5등급 ${convertNineToFiveGrade(latestVal).toFixed(2)})</span>`
+      : `${latestVal.toFixed(1)}%ile`;
+    return `
+      <div class="admission-type-card">
+        <div class="at-name">${type.label}</div>
+        <div class="g-num" style="font-size:1.1rem;">${displayVal}</div>
+        <div class="at-recruit">모집 ${type.recruitCount}명 · 경쟁률 ${type.competitionRate}</div>
+      </div>`;
+  }
+
+  function openDetailModal(id) {
+    const uni = getUni(id);
+    const modal = document.getElementById("detailModal");
+    const body = document.getElementById("modalBody");
+    const initials = uni.name.slice(0, 2);
+
+    body.innerHTML = `
+      <div class="modal-header">
+        <div class="modal-uni-id" style="background:${uni.logoColor}">${initials}</div>
+        <div>
+          <h2>${uni.name}</h2>
+          <div class="modal-sub"><i class="fa-solid fa-location-dot"></i> ${uni.region} · ${uni.type} 간호학과</div>
+        </div>
+      </div>
+      <div class="modal-tags">${uni.tags.map(t => tagChip(t, t.includes("자대병원") ? "tag-hospital" : (t.includes("국립") ? "tag-national" : ""))).join("")}</div>
+      ${uni.verified ? `<div class="verified-note"><i class="fa-solid fa-circle-check"></i> ${uni.verifiedNote}</div>` : `<div class="unverified-note"><i class="fa-solid fa-triangle-exclamation"></i> 이 대학의 수치는 예시/추정 데이터입니다. 대학어디가 및 대학 공식 자료로 재확인하세요.</div>`}
+
+      <div class="modal-section">
+        <div class="modal-section-title"><i class="fa-solid fa-list-check"></i> 2026학년도 전형별 요약 (9등급제 · 5등급 환산 병기)</div>
+        <div class="admission-type-cards">
+          ${admissionTypeCardHTML(uni.admission.gyogwa, true)}
+          ${admissionTypeCardHTML(uni.admission.jonghap, true)}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><i class="fa-solid fa-chart-line"></i> 수시 학생부교과 3개년 등급 추이 (9등급제 vs 5등급 환산)</div>
+        <div class="chart-wrap">
+          <div class="chart-canvas-box"><canvas id="gyogwaChart"></canvas></div>
+          <div class="chart-legend-note">※ 5등급 환산은 2028학년도 적용 등급비율(10/34/66/90/100%) 기준 통계적 추정치입니다.</div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><i class="fa-solid fa-book-open"></i> 교과 반영 기준</div>
+        <div class="subject-ratio-inline" id="modalSubjectRatio"></div>
+        <p style="font-size:0.83rem; color:var(--text-sub); margin-top:12px;"><strong>반영 방법:</strong> ${uni.subjectReflection.method}</p>
+        <p style="font-size:0.83rem; color:var(--text-sub); margin-top:6px;"><strong>비고:</strong> ${uni.subjectReflection.note}</p>
+      </div>
+
+      ${uni.futurePlan2028 ? futurePlanSectionHTML(uni.futurePlan2028) : ""}
+
+      <div class="modal-footer-links">
+        <a class="modal-link-btn primary" href="${uni.adigaUrl}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> 대학어디가에서 실제 입결 확인</a>
+        <button class="modal-link-btn" id="modalFavToggle"><i class="fa-${state.favorites.has(uni.id) ? "solid" : "regular"} fa-heart"></i> ${state.favorites.has(uni.id) ? "찜 해제" : "찜하기"}</button>
+      </div>
+    `;
+
+    // 교과 반영 비율 바 렌더
+    const ratioWrap = document.getElementById("modalSubjectRatio");
+    ratioWrap.innerHTML = Object.entries(uni.subjectReflection.ratio).map(([subj, pct]) => `
+      <div class="ratio-bar-row">
+        <div class="ratio-bar-label">${subj}</div>
+        <div class="ratio-bar-track"><div class="ratio-bar-fill" style="width:${pct}%"></div></div>
+        <div class="ratio-bar-pct">${pct}%</div>
+      </div>`).join("");
+
+    document.getElementById("modalFavToggle").addEventListener("click", () => {
+      toggleFavorite(uni.id);
+      openDetailModal(uni.id); // 상태 반영 위해 리렌더
+    });
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    // 차트 렌더 (기존 인스턴스 정리)
+    if (gyogwaChartInstance) gyogwaChartInstance.destroy();
+
+    const g9Data = PREV_YEARS.map(y => uni.admission.gyogwa.years[y]);
+    const g5Data = g9Data.map(v => convertNineToFiveGrade(v));
+
+    gyogwaChartInstance = new Chart(document.getElementById("gyogwaChart"), {
+      type: "line",
+      data: {
+        labels: PREV_YEARS.map(y => y + "학년도"),
+        datasets: [
+          {
+            label: "9등급제 70%cut",
+            data: g9Data,
+            borderColor: "#2C7DA0",
+            backgroundColor: "#2C7DA0",
+            yAxisID: "y9",
+            tension: 0.35,
+            pointRadius: 4
+          },
+          {
+            label: "5등급 환산(추정)",
+            data: g5Data,
+            borderColor: "#4FB6A0",
+            backgroundColor: "#4FB6A0",
+            yAxisID: "y5",
+            borderDash: [5, 4],
+            tension: 0.35,
+            pointRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } } },
+        scales: {
+          y9: { reverse: true, min: 1, max: 5, position: "left", title: { display: true, text: "9등급제", font: { size: 10 } } },
+          y5: { reverse: true, min: 1, max: 5, position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "5등급 환산", font: { size: 10 } } }
+        }
+      }
+    });
+  }
+
+  function closeDetailModal() {
+    document.getElementById("detailModal").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  /* ------------------------------------------------------------------------
+     비교 모달
+  ------------------------------------------------------------------------ */
+  function openCompareModal() {
+    const ids = [...state.compareSelected];
+    if (ids.length < 2) return;
+    const unis = ids.map(getUni);
+    const body = document.getElementById("compareModalBody");
+
+    const rows = [
+      { label: "지역", get: u => `${u.region} (${u.regionGroup})` },
+      { label: "국공립/사립", get: u => u.type },
+      { label: "자대병원", get: u => u.hasHospital ? "보유" : "-" },
+      { label: "수시교과 70%cut", get: u => {
+        const g9 = u.admission.gyogwa.years[LATEST_YEAR];
+        return `${g9.toFixed(2)}등급 <span style="color:var(--text-faint)">(5등급 ${convertNineToFiveGrade(g9).toFixed(2)})</span>`;
+      }},
+      { label: "수시교과 경쟁률", get: u => u.admission.gyogwa.competitionRate },
+      { label: "학생부종합 70%cut", get: u => {
+        const g9 = u.admission.jonghap.years[LATEST_YEAR];
+        return `${g9.toFixed(2)}등급 <span style="color:var(--text-faint)">(5등급 ${convertNineToFiveGrade(g9).toFixed(2)})</span>`;
+      }},
+      { label: "학생부종합 경쟁률", get: u => u.admission.jonghap.competitionRate },
+      { label: "국어 반영비율", get: u => `${u.subjectReflection.ratio["국어"] ?? "-"}%` },
+      { label: "수학 반영비율", get: u => `${u.subjectReflection.ratio["수학"] ?? "-"}%` },
+      { label: "영어 반영비율", get: u => `${u.subjectReflection.ratio["영어"] ?? "-"}%` },
+      { label: "탐구 반영비율", get: u => `${u.subjectReflection.ratio["탐구"] ?? "-"}%` },
+    ];
+
+    body.innerHTML = `
+      <div class="modal-header" style="margin-bottom:20px;">
+        <div class="modal-uni-id" style="background:var(--coral)"><i class="fa-solid fa-scale-balanced"></i></div>
+        <div>
+          <h2>대학 비교하기</h2>
+          <div class="modal-sub">찜한 대학 중 선택한 ${unis.length}개교를 비교합니다</div>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="compare-table">
+          <thead><tr><th></th>${unis.map(u => `<th style="color:var(--navy-deep); font-size:0.95rem;">${u.name}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr><td class="metric-name">${r.label}</td>${unis.map(u => `<td>${r.get(u)}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.76rem; color:var(--text-faint); margin-top:16px;">
+        ※ 등급·백분위 수치는 예시/추정 데이터입니다. 실제 지원 전 대학어디가 및 각 대학 공식 자료로 재확인하세요.
+      </p>
+    `;
+
+    document.getElementById("compareModal").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeCompareModal() {
+    document.getElementById("compareModal").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  /* ------------------------------------------------------------------------
+     Hero 통계 카드
+  ------------------------------------------------------------------------ */
+  function renderHeroStats() {
+    const n = universities.length;
+    const avgGyogwa = (universities.reduce((s, u) => s + u.admission.gyogwa.years[LATEST_YEAR], 0) / n).toFixed(2);
+    const avgJonghap = (universities.reduce((s, u) => s + u.admission.jonghap.years[LATEST_YEAR], 0) / n).toFixed(2);
+    const avgGyogwa5 = convertNineToFiveGrade(parseFloat(avgGyogwa)).toFixed(2);
+    const avgJonghap5 = convertNineToFiveGrade(parseFloat(avgJonghap)).toFixed(2);
+
+    document.getElementById("heroStats").innerHTML = `
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-hospital"></i></div>
+        <div class="stat-value">${n}개교</div>
+        <div class="stat-label">등록된 전국 간호학과 보유 대학</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+        <div class="stat-value">${avgGyogwa}등급</div>
+        <div class="stat-label">평균 수시교과 70%cut (5등급환산 ${avgGyogwa5})</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+        <div class="stat-value">${avgJonghap}등급</div>
+        <div class="stat-label">평균 학생부종합 70%cut (5등급환산 ${avgJonghap5})</div>
+      </div>
+    `;
+  }
+
+  /* ------------------------------------------------------------------------
+     교과 반영 기준 섹션
+  ------------------------------------------------------------------------ */
+  function renderReflectSection() {
+    const select = document.getElementById("reflectUniSelect");
+    select.innerHTML = universities.map(u => `<option value="${u.id}">${u.name}</option>`).join("");
+    select.addEventListener("change", () => renderReflectDetail(Number(select.value)));
+    renderReflectDetail(universities[0].id);
+  }
+
+  function renderReflectDetail(id) {
+    const u = getUni(id);
+    const sr = u.subjectReflection;
+    const wrap = document.getElementById("reflectDetail");
+    wrap.innerHTML = `
+      <div class="reflect-ratio-bars">
+        ${Object.entries(sr.ratio).map(([subj, pct]) => `
+          <div class="ratio-bar-row">
+            <div class="ratio-bar-label">${subj}</div>
+            <div class="ratio-bar-track"><div class="ratio-bar-fill" style="width:${pct}%"></div></div>
+            <div class="ratio-bar-pct">${pct}%</div>
+          </div>`).join("")}
+      </div>
+      <div class="reflect-info-list">
+        <div class="reflect-info-item">
+          <div class="ri-label">반영 과목</div>
+          <div class="reflect-subjects">${sr.subjects.map(s => tagChip(s)).join("")}</div>
+        </div>
+        <div class="reflect-info-item">
+          <div class="ri-label">반영 방법</div>
+          <div class="ri-value">${sr.method}</div>
+        </div>
+        <div class="reflect-info-item">
+          <div class="ri-label">비고</div>
+          <div class="ri-value">${sr.note}</div>
+        </div>
+        <div class="reflect-info-item">
+          <div class="ri-label">최신 수시교과 70%cut</div>
+          <div class="ri-value">${u.admission.gyogwa.years[LATEST_YEAR].toFixed(2)}등급
+            <span style="color:var(--text-faint)">(5등급 환산 ${convertNineToFiveGrade(u.admission.gyogwa.years[LATEST_YEAR]).toFixed(2)})</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ------------------------------------------------------------------------
+     이벤트 바인딩
+  ------------------------------------------------------------------------ */
+  function bindEvents() {
+    // 검색
+    document.getElementById("headerSearch").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderList();
+    });
+
+    // 전형/지역 칩 필터
+    document.querySelectorAll(".chip-group").forEach(group => {
+      const filterKey = group.dataset.filter;
+      group.querySelectorAll(".chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          group.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          state[filterKey] = chip.dataset.value;
+          renderList();
+        });
+      });
+    });
+
+    // 정렬
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderList();
+    });
+
+    // 뷰 토글
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.view = btn.dataset.view;
+        renderList();
+      });
+    });
+
+    // 내비게이션 스크롤
+    document.querySelectorAll("[data-scroll]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelector(btn.dataset.scroll)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // 찜한 대학 바로가기
+    document.getElementById("openFavoritesBtn").addEventListener("click", () => {
+      document.getElementById("favoritesBar").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // 배너 닫기
+    document.getElementById("closeBanner").addEventListener("click", () => {
+      document.getElementById("accuracyBanner").style.display = "none";
+    });
+
+    // 모달 닫기
+    document.getElementById("modalClose").addEventListener("click", closeDetailModal);
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") closeDetailModal();
+    });
+    document.getElementById("compareModalClose").addEventListener("click", closeCompareModal);
+    document.getElementById("compareModal").addEventListener("click", (e) => {
+      if (e.target.id === "compareModal") closeCompareModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeDetailModal(); closeCompareModal(); }
+    });
+
+    // 비교하기 버튼
+    document.getElementById("compareBtn").addEventListener("click", openCompareModal);
+  }
+
+  /* ------------------------------------------------------------------------
+     초기화
+  ------------------------------------------------------------------------ */
+  function init() {
+    renderHeroStats();
+    renderList();
+    renderFavoritesBar();
+    renderReflectSection();
+    bindEvents();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+
+</script>
+</body>
+</html>
